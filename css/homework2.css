@@ -1,0 +1,81 @@
+/* 기본 세팅 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body, html {
+  height: 100vh;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: sans-serif;
+}
+
+/* 공통 wrapper: 80% of 1024px 기준 */
+header, main, footer {
+  width: 80%;
+  max-width: 1024px;
+  margin: 0 auto;
+}
+
+/* 세로 비율 2:6:2 */
+header {
+  height: 20vh;
+  display: flex;
+  text-align: center;
+  align-items: center;
+  justify-content: center;
+  background: #f8f8f8;
+}
+
+main {
+  height: 60vh;
+  display: flex;
+  gap: 10px;
+}
+
+footer {
+  height: 20vh;
+  background-color: #eee;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 로고(h1) 스타일 */
+header h1 a {
+  display: block;
+  width: 200px;
+  height: 60px;
+  background-image: url('../image/starbucks_logo.jpg');
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+ 
+  
+  margin-bottom: 10px;
+}
+
+/* 메뉴(nav) 스타일 */
+nav ul {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+nav li a {
+ 
+  width: 120px;
+  height: 40px;
+  background-image: url('../image/CSS3_10__Box_Model_exam.JPG');
+  background-repeat: no-repeat;
+  
+  background-position: center;
+  
+
+/* section, articl*

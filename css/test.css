@@ -1,0 +1,365 @@
+/* 기본 스타일 초기화 */
+
+- {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+
+main {
+width: 80%;
+max-width: 1024px;
+height: 60vh;
+margin: 0 auto;
+font-size: 0;  /* inline-block 사이 공백 제거용 */
+/* flex나 float 없이 수평 정렬 위해 */
+}
+
+/* 좌측 영역 */
+#section_article {
+display: inline-block;
+vertical-align: top;
+width: 70%;
+height: 100%;
+font-size: 16px; /* 자식 폰트 크기 복원 */
+}
+
+/* 우측 영역 */
+aside {
+display: inline-block;
+vertical-align: top;
+width: 30%;
+height: 100%;
+background-color: #ccc;
+padding: 10px;
+font-size: 16px;
+}
+
+/* section, article 높이 6:4 */
+section {
+height: 60%;
+background-color: #f1f1f1;
+padding: 10px;
+}
+
+article {
+height: 40%;
+background-color: #ddd;
+padding: 10px;
+}
+
+main (height: 60vh)
++--------------------------------+
+|            |                   |
+|            |                   |
+|  #section_article (70%)         | aside (30%)
+|  +------------+               |
+|  | section    | (60%)         |
+|  +------------+               |
+|  | article    | (40%)         |
+|  +------------+               |
+|                              |
++--------------------------------+
+
+| 선택자 | 속성 및 값 | 설명 |
+| --- | --- | --- |
+| `main` | `height: 60vh;` | 화면 높이 60% 크기로 설정 — 전체 영역 높이 기준 |
+|  | `overflow: hidden;` | `float` 요소들이 부모 높이 인식하도록 도움 |
+| `#section_article` | `width: 70%;` | main 내부 왼쪽 영역 너비를 전체의 70%로 설정 (7:3 비율) |
+|  | `height: 100%;` | 부모(main)의 높이인 60vh 기준 100% 높이로 설정 |
+|  | `float: left;` | 왼쪽에 붙여서 오른쪽 공간을 남김 |
+| `aside` | `width: 30%;` | main 내부 오른쪽 영역 너비를 전체의 30%로 설정 |
+|  | `height: 100%;` | 부모(main) 높이 기준 100% 높이 유지 |
+|  | `float: right;` | 오른쪽에 붙여서 왼쪽 영역과 나란히 배치 |
+| `section` | `height: 60%;` | 왼쪽 영역 높이 기준 60% (6:4 세로 분할의 윗부분) |
+|  | `padding: 10px;` | 내부 여백 |
+| `article` | `height: 40%;` | 왼쪽 영역 높이 기준 40% (6:4 세로 분할의 아랫부분) |
+|  | `padding: 10px;` | 내부 여백 |
+
+<main>
+<div id="section_article">
+<section><h2>news</h2></section>
+<article><h2>info</h2></article>
+</div>
+<aside><h2>login</h2></aside>
+</main>
+
+main {
+height: 60vh;           /* 1) main 전체 높이 */
+overflow: hidden;       /* float 문제 예방 */
+}
+
+/* 2) 좌우 영역 7:3 비율 */
+#section_article {
+width: 70%;             /* 왼쪽 영역 너비 70% */
+height: 100%;           /* main 높이 60vh의 100% */
+float: left;            /* 왼쪽에 붙이기 */
+}
+
+aside {
+width: 30%;             /* 오른쪽 영역 너비 30% */
+height: 100%;           /* main 높이 60vh의 100% */
+float: right;           /* 오른쪽에 붙이기 */
+background-color: #ccc;
+padding: 10px;
+}
+
+/* 3) section 과 article 세로 6:4 비율 */
+section {
+height: 60%;            /* section 높이 = 왼쪽 영역 높이의 60% */
+background-color: #f1f1f1;
+padding: 10px;
+}
+
+article {
+height: 40%;            /* article 높이 = 왼쪽 영역 높이의 40% */
+background-color: #ddd;
+padding: 10px;
+}
+
+/* | 항목 | 처리 방식 | 설명 |
+| --- | --- | --- |
+| 메뉴 너비 불균형 | `min-width` + `margin` | 각 `li`에 `min-width: 80px` 설정 + `margin: 0 20px` |
+| 로고 hover 효과 | `::after` + `opacity` | `hover` 시 어두운 배경과 글자 표시 |
+| 배경 어둡게 | `background-color: rgba(0,0,0,0.6)` | 투명도 조절 |
+| 효과 전환 | `transition: opacity 0.3s` | 부드럽게 전환됨 |
+
+<div class="logo">
+<span class="hover-text">스타벅스</span>
+</div> */
+
+.logo {
+background-image: url(../image/starbucks_logo.jpg);
+background-size: contain;
+background-repeat: no-repeat;
+background-position: center;
+width: 30%;
+height: 100%;
+text-align: center;
+line-height: 20vh; /* header 높이와 동일하게 맞춤 */
+color: white;
+}
+
+.hover-text {
+display: none;
+}
+
+.logo:hover {
+background-color: rgba(0, 0, 0, 0.6); /* 불투명한 어두운 배경 */
+}
+
+.logo:hover .hover-text {
+display: inline;
+}
+
+/* | 속성 | 역할 설명 | */
+| --- | --- |
+| `margin-top: 10px` (nav) | `logo`와 `nav` 사이의 **수직 간격 확보**. 둘 다 `inline-block`이기 때문에 수직정렬이 `line-height` 없이 되지 않아서 **공백 대신 margin**으로 조절한 것. |
+| `margin-top: 30px` (ul) | 메뉴 텍스트들이 이미지2의 중간쯤에 오도록 **수직 위치 보정** |
+/* | `padding: 5px 10px` (a) | 클릭 영역과 글자 사이 여백을 확보하여 **버튼처럼 보이고 클릭하기 쉽게** | */
+
+
+
+
+
+/* 메뉴(nav = 이미지2) 영역 */
+nav {
+width: 60%;
+height: 100%;
+background-image: url();
+background-size: cover;
+background-repeat: no-repeat;
+background-position: center;
+margin-top: 10px;
+}
+
+/* 메뉴 항목 정렬 */
+nav ul {
+list-style: none;
+margin-top: 30px;
+text-align: center;
+}
+
+nav ul li {
+display: inline-block;
+margin: 0 20px; /* 메뉴 항목 간격 균일하게 조정 */
+min-width: 80px; /* 너비 보정: 짧은 글자들도 동일 너비 */
+text-align: center;
+}
+
+nav ul li h2 a {
+text-decoration: none;
+color: white;
+font-size: 1.1em;
+display: inline-block;
+padding: 5px 10px;
+}
+
+- {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+
+html, body {
+height: 100vh;
+}
+
+header {
+width: 80%;
+max-width: 1024px;
+height: 20vh;
+margin: 0 auto;
+
+/* 부모가 block이므로 수평 배치를 위해 inline-block 요소를 가운데 정렬 */
+text-align: center;
+}
+
+/* logo와 nav는 inline-block으로 수평 배치 */
+.logo,
+nav {
+display: inline-block;
+vertical-align: top;
+height: 100%;
+margin-top: 10px;  /* 수직 정렬용 마진 */
+}
+
+/* 각각 너비 지정하여 30%, 60%로 분할 */
+.logo {
+width: 30%;
+background-image: url('이미지1.jpg');
+background-size: contain;
+background-repeat: no-repeat;
+background-position: center;
+}
+
+nav {
+width: 60%;
+background-image: url('이미지2.jpg');
+background-size: cover;
+background-repeat: no-repeat;
+background-position: center;
+}
+
+nav ul {
+list-style: none;
+margin-top: 30px;  /* 메뉴 수직 위치 조정 */
+}
+
+nav ul li {
+display: inline-block;
+margin: 0 15px;
+}
+
+nav ul li h2 a {
+text-decoration: none;
+color: white;
+font-size: 1.2em;
+}
+
+- {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+- 
+
+body, html {
+height: 100vh;
+
+}
+
+/* 레이아웃 프레임 공통 설정 */
+header, main, footer {
+width: 80%;
+max-width: 1024px;
+margin: 0 auto;
+}
+
+/* 수직 비율 분배 */
+header {
+height: 20vh;
+display: flex;
+align-items: center;
+justify-content: space-between;
+}
+
+/* 로고와 메뉴 배경 이미지 적용 */
+header .logo {
+width: 30%;
+height: 100%;
+background-image: url('이미지1.jpg'); /* 로고 배경 */
+background-repeat: no-repeat;
+background-size: contain;
+background-position: center;
+margin-top: 20px; /* 마진으로 수직 정렬 */
+}
+
+header nav {
+width: 60%;
+height: 100%;
+background-image: url('이미지2.jpg'); /* 메뉴 배경 */
+background-repeat: no-repeat;
+background-size: cover;
+background-position: center;
+display: flex;
+align-items: center;
+justify-content: center;
+margin-top: 20px; /* 마진으로 수직 정렬 */
+}
+
+header nav ul {
+list-style: none;
+display: flex;
+gap: 30px;
+}
+
+header nav ul li h2 a {
+text-decoration: none;
+color: white;
+font-size: 1.2em;
+}
+
+/* Main 영역 */
+main {
+display: flex;
+height: 60vh;
+gap: 2%;
+}
+
+/* 왼쪽: section + article */
+#section_article {
+width: 70%;
+display: flex;
+flex-direction: column;
+gap: 2%;
+}
+
+#section_article section {
+flex: 6;
+background-color: #f1f1f1;
+padding: 10px;
+}
+
+#section_article article {
+flex: 4;
+background-color: #ddd;
+padding: 10px;
+}
+
+/* 오른쪽 aside */
+aside {
+width: 30%;
+background-color: #ccc;
+padding: 10px;
+}
+
+/* Footer */
+footer {
+height: 20vh;
+background-color: #333;
+color: white;
+text-align: center;
+padding-top: 30px;
+font-size: 1.2em;
+}
